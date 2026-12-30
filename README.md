@@ -19,9 +19,13 @@ Projekte werden im Browser gespeichert (IndexedDB). Wichtige Songs bitte zusätz
 - [docs/ANALYSE.md](docs/ANALYSE.md): Analyse der ursprünglichen Version
 - [docs/MUSIK.md](docs/MUSIK.md): musikalische Ausrichtung und Quellen
 
+## MIDI-Keyboard
+
+Keyboard anstecken, dann Spur → „MIDI-Geräte …“ (bei breitem Fenster auch der Tasten-Knopf oben rechts) und den Zugriff erlauben. Es spielt immer die ausgewählte Instrument- oder Drum-Spur, mit R wird aufgenommen. Im selben Fenster: Tonlage, Anschlag, Aufnahme-Raster und die Zuweisung von Reglern und Tasten, z. B. auf Lautstärke, Filter oder Wiedergabe. Pitch-Bend und Reglerbewegungen werden nicht aufgezeichnet. Geht in Chrome und Edge, nicht auf dem iPhone.
+
 ## Tests
 
-`node tests/e2e.mjs`, `node tests/e2e-mouse.mjs`, `node tests/features.mjs` und `node tests/offline.mjs` (Node 22 und Chrome; keine weiteren Abhängigkeiten).
+`node tests/e2e.mjs`, `node tests/e2e-mouse.mjs`, `node tests/features.mjs`, `node tests/midi.mjs` und `node tests/offline.mjs` (Node 22 und Chrome; keine weiteren Abhängigkeiten).
 
 ## Handy und Sync
 

@@ -298,18 +298,20 @@
         },
 
         // ----- Tastatur → MIDI -----
-        noteOn(track, n, key, vel = 0.9) {
+        // quant: Raster als Teil einer ganzen Note (16 = 1/16), 0 = genau wie gespielt
+        noteOn(track, n, key, vel = 0.9, quant = 16) {
             if (!R.activeMidiTrack(track.id) || !T.playing) return;
             const it = midi.items.find(i => i.tr.id === track.id);
             const reg = it.reg;
-            let t = T.current() - reg.startBar;
+            // Ohne Raster zählt, was beim Spielen zu hören war, sonst läge jede Note um die Ausgabelatenz zu spät
+            let t = (quant ? T.current() : T.audible()) - reg.startBar;
             if (t < -1 / 16) return;
-            t = Math.max(0, Math.round(t * 16) / 16);
+            t = Math.max(0, quant ? Math.round(t * quant) / quant : t);
             const note = { t, n, d: 1 / 8, v: vel };
             reg.notes.push(note);
             const barL = M.barLen();
             reg.lengthBars = Math.max(reg.lengthBars, Math.ceil((t + .01) / barL) * barL);
-            if (key) midi.held.set(key, { note, reg, start: T.current() });
+            if (key) midi.held.set(key, { note, reg, start: T.current(), quant });
             bus.emit('regions');
         },
         noteOff(key) {
@@ -318,7 +320,8 @@
             if (!h) return;
             midi.held.delete(key);
             const len = T.current() - h.start;
-            if (len > 0) h.note.d = Math.max(1 / 16, Math.round(len * 16) / 16);
+            const q = h.quant && Math.max(16, h.quant);
+            if (len > 0) h.note.d = q ? Math.max(1 / q, Math.round(len * q) / q) : Math.max(1 / 128, len);
             bus.emit('regions');
         },
     };

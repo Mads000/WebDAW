@@ -60,7 +60,7 @@
                 { sep: 1 },
                 { label: 'Audio-Eingang …', icon: 'mic', action: () => D().inputSettings() },
                 { label: 'Stimmgerät …', icon: 'tuner', shortcut: 'Strg+U', action: () => WD.tuner.open() },
-                { label: WD.midi.connected ? 'MIDI-Keyboard: verbunden' : 'MIDI-Keyboard verbinden …', icon: 'keys', action: () => WD.midi.connect() },
+                { label: 'MIDI-Geräte …', icon: 'keys', action: () => WD.midi.dialog() },
                 { sep: 1 },
                 { label: 'Diese Spur exportieren …', icon: 'file', disabled: !t || !t.regions.length, action: () => WD.exporter.trackDialog(t) },
             ];
