@@ -12,6 +12,10 @@ Eine Musik-DAW im Browser, ohne Installation und ohne Server: Audio- und Instrum
 
 Projekte werden im Browser gespeichert (IndexedDB). Wichtige Songs bitte zusätzlich über Ablage → „Als Datei exportieren“ sichern.
 
+## Aussehen
+
+Standard ist das Motiv „Klassisch (Windows 95)“. Unter Ansicht lässt sich auf Dunkel, Hell oder System umschalten.
+
 ## Dokumentation
 
 - [PROGRESS.md](PROGRESS.md): Stand und nächste Schritte

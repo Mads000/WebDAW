@@ -37,6 +37,9 @@
         root().append(back);
         const first = box.querySelector('input[type=text]') || box.querySelector('button.primary') || box.querySelector('button');
         if (first) { first.focus(); if (first.select) first.select(); }
+        // Nur im klassischen Motiv sichtbar; wirkt wie Escape
+        const x = el('button', { class: 'modal-x', 'aria-label': 'Schließen', onclick: () => { if (onEscape) onEscape(); close(); } }, WD.retro.glyph('close'));
+        box.append(x);
         return close;
     }
     const confirmDlg = (title, text, { ok = 'OK', cancel = 'Abbrechen', danger = false } = {}) => new Promise(res => {

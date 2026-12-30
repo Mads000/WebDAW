@@ -88,6 +88,7 @@
                 { label: 'Spuren niedriger', action: () => WD.timeline.setRowHeight(v.rowH - 12) },
                 { label: 'Spuren höher', action: () => WD.timeline.setRowHeight(v.rowH + 12) },
                 { sep: 1 },
+                { label: 'Motiv: Klassisch (Windows 95)', checked: theme === 'retro', action: () => WD.topbar.setTheme('retro') },
                 { label: 'Motiv: System', checked: theme === 'system', action: () => WD.topbar.setTheme('system') },
                 { label: 'Motiv: Dunkel', checked: theme === 'dark', action: () => WD.topbar.setTheme('dark') },
                 { label: 'Motiv: Hell', checked: theme === 'light', action: () => WD.topbar.setTheme('light') },

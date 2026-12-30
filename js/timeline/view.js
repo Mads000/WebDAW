@@ -109,7 +109,7 @@
         const cycleCol = cssVar('--cycle');
         g.globalAlpha = c.on ? 1 : 0.32;
         g.fillStyle = cycleCol;
-        g.beginPath(); g.roundRect(cx0, 1, Math.max(3, cx1 - cx0), 8, 3); g.fill();
+        g.beginPath(); g.roundRect(cx0, 1, Math.max(3, cx1 - cx0), 8, +cssVar('--note-radius')); g.fill();
         g.globalAlpha = 1;
 
         const stride = barStride(barPx);

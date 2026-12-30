@@ -43,6 +43,9 @@ Tests unter echten Doppelklick-Bedingungen. Gefundene und behobene Fehler der ne
 ### Danach – Veröffentlichung ✅
 Startdatei `start-webdaw.bat`, GitHub-Repository Mads000/WebDAW, GitHub Pages, installierbare App mit Offline-Start (Service Worker `sw.js`, `manifest.webmanifest`, `icons/`).
 
+### Klassisches Motiv ✅
+Neues Standardmotiv im Stil von Windows 95/98 (`css/retro.css`, `js/ui/retro.js`): Titelleisten mit Fensterknöpfen, Statusleiste mit Erklärung zum Element unter der Maus, Bibliothek und unterer Bereich als Teilfenster, X in Dialogen. Dunkel, Hell und System bleiben unter Ansicht wählbar.
+
 ### Loops für alle Regionen ✅
 Audio-Aufnahmen und MIDI-/Drum-Regionen lassen sich loopen: Loop-Griff oben rechts, Taste L, Kontext- und Bearbeiten-Menü. Wiedergabe, Export, Wellenform, Teilen, Auflösen, Rückgängig und Tempowechsel berücksichtigen den Loop.
 
