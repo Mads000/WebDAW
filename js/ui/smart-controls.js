@@ -125,7 +125,7 @@
             const g = viz.getContext('2d'), w = viz.width, h = viz.height;
             g.clearRect(0, 0, w, h);
             const n = 56, bw = w / n;
-            g.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--accent');
+            g.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--spectrum');
             for (let i = 0; i < n; i++) {
                 const v = data[Math.floor(Math.pow(i / n, 1.7) * 200)] / 255;
                 g.fillRect(i * bw + .5, h - v * h, bw - 1, v * h);

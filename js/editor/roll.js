@@ -99,7 +99,7 @@
 
                 // Noten inkl. Loop-Geister
                 const reps = Math.max(1, Math.ceil(r.lengthBars / L));
-                const col = tr.color;
+                const col = tr.color, selCol = css('--note-sel'), rad = +css('--note-radius');
                 for (let k = 1; k < reps; k++) {
                     g.globalAlpha = .22; g.fillStyle = col;
                     r.notes.forEach(n => {
@@ -116,12 +116,12 @@
                     const vel = n.v === undefined ? 1 : n.v;
                     g.globalAlpha = .4 + .6 * vel;
                     g.fillStyle = col;
-                    g.beginPath(); g.roundRect(x, y, nw, nh, 2.5); g.fill();
+                    g.beginPath(); g.roundRect(x, y, nw, nh, rad); g.fill();
                     g.globalAlpha = 1;
                     const sel = R.selected.has(n);
-                    g.strokeStyle = sel ? '#fff' : 'rgba(0,0,0,.45)';
+                    g.strokeStyle = sel ? selCol : 'rgba(0,0,0,.45)';
                     g.lineWidth = sel ? 1.6 : 1;
-                    g.beginPath(); g.roundRect(x + .5, y + .5, nw - 1, nh - 1, 2.5); g.stroke();
+                    g.beginPath(); g.roundRect(x + .5, y + .5, nw - 1, nh - 1, rad); g.stroke();
                     g.lineWidth = 1;
                 });
                 // Rahmenauswahl
@@ -140,7 +140,7 @@
                     const x = R.xOf(n.t);
                     if (x > w || x < KEYW - 8) return;
                     const vel = n.v === undefined ? 1 : n.v, bh = vel * (VEL - 8);
-                    g.fillStyle = R.selected.has(n) ? '#fff' : col;
+                    g.fillStyle = R.selected.has(n) ? selCol : col;
                     g.fillRect(x, laneH + VEL - 3 - bh, 3, bh);
                     g.beginPath(); g.arc(x + 1.5, laneH + VEL - 3 - bh, 2.5, 0, 7); g.fill();
                 });
