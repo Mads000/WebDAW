@@ -1,0 +1,321 @@
+/* Motiv „Klassisch“: Oberfläche im Stil von Windows 95/98.
+   Muss als letzte CSS-Datei geladen werden. :where() hält die Spezifität niedrig,
+   damit hier dieselben Selektoren wie in den übrigen Dateien genügen. */
+
+/* Nur in diesem Motiv sichtbar: Titelleisten, Statusleiste, Schließen-Knopf der Dialoge */
+.win-title, #statusbar, .modal-x { display: none; }
+
+:root[data-theme="retro"] {
+    color-scheme: light;
+    --font: Tahoma, 'Microsoft Sans Serif', 'MS Sans Serif', Geneva, 'Liberation Sans', Arial, sans-serif;
+    --font-num: 'Lucida Console', 'Courier New', 'Liberation Mono', monospace;
+
+    --face: #c0c0c0;
+    --bg: #ffffff;
+    --bg-lane: #ffffff;
+    --bg-lane-sel: #eef2fb;
+    --surface: #c0c0c0;
+    --surface-2: #c0c0c0;
+    --surface-3: #d0d0d0;
+    --topbar: #c0c0c0;
+    --border: #808080;
+    --border-soft: #808080;
+    --text: #000000;
+    --text-2: #202020;
+    --text-3: #404040;
+    --accent: #000080;
+    --accent-text: #ffffff;
+    --sel: rgba(0, 0, 128, .16);
+    --title: linear-gradient(90deg, #000080, #1084d0);
+
+    --lcd-bg: #000000;
+    --lcd-text: #3dff6e;
+    --lcd-dim: #4fc06c;
+    --lcd-border: #000;
+
+    --rec: #c00000;
+    --play: #008000;
+    --cycle: #e0a800;
+    --solo: #ffd800;
+    --mute: #0050c8;
+    --auto: #800080;
+
+    --grid-bar: rgba(0, 0, 0, .34);
+    --grid-beat: rgba(0, 0, 0, .13);
+    --grid-sub: rgba(0, 0, 0, .05);
+    --ruler-text: #000000;
+    --playhead: #d00000;
+    --meter-track: #000000;
+    --roll-shade: rgba(0, 0, 0, .07);
+    --roll-outside: rgba(0, 0, 0, .2);
+    --note-sel: #000080;
+    --note-radius: 0;
+    --spectrum: #3dff6e;
+
+    --radius: 0px;
+    --radius-lg: 0px;
+    --shadow: 2px 2px 3px rgba(0, 0, 0, .4);
+
+    /* Kanten: erhaben, gedrückt, vertieft */
+    --out: inset -1px -1px #000, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+    --in: inset 1px 1px #000, inset -1px -1px #fff, inset 2px 2px #808080, inset -2px -2px #dfdfdf;
+    --field: inset 1px 1px #808080, inset -1px -1px #fff, inset 2px 2px #000, inset -2px -2px #dfdfdf;
+    --out-thin: inset 1px 1px #fff, inset -1px -1px #808080;
+    --in-thin: inset 1px 1px #808080, inset -1px -1px #fff;
+    --dither: repeating-conic-gradient(#fff 0 25%, #d4d4d4 0 50%) 0 0 / 2px 2px;
+}
+
+/* ---------- Grundelemente ---------- */
+:where(:root[data-theme="retro"]) body { font-size: 12px; -webkit-font-smoothing: auto; }
+
+:where(:root[data-theme="retro"]) button {
+    border: 0; border-radius: 0; background: var(--face); box-shadow: var(--out); padding: 5px 12px; transition: none;
+}
+:where(:root[data-theme="retro"]) button:hover { background: var(--surface-3); }
+:where(:root[data-theme="retro"]) button:active { filter: none; box-shadow: var(--in); }
+:where(:root[data-theme="retro"]) button:disabled { opacity: 1; color: #808080; text-shadow: 1px 1px #fff; }
+:where(:root[data-theme="retro"]) button:disabled .ico { filter: drop-shadow(1px 1px 0 #fff); }
+:where(:root[data-theme="retro"]) :is(button, select, input, [tabindex]):focus-visible { outline: 1px dotted #000; outline-offset: -4px; }
+:where(:root[data-theme="retro"]) button.primary { background: var(--face); color: var(--text); font-weight: 700; outline: 1px solid #000; outline-offset: 0; }
+:where(:root[data-theme="retro"]) button.danger { background: var(--face); color: var(--rec); font-weight: 700; }
+
+:where(:root[data-theme="retro"]) select,
+:where(:root[data-theme="retro"]) :is(input[type=number], input[type=text], input[type=search]) {
+    background-color: #fff; color: #000; border: 0; border-radius: 0; box-shadow: var(--field); padding: 4px 6px;
+}
+:where(:root[data-theme="retro"]) select {
+    -webkit-appearance: none; appearance: none; padding-right: 22px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='18' shape-rendering='crispEdges'%3E%3Cpath fill='%23c0c0c0' d='M0 0h16v18H0z'/%3E%3Cpath fill='%23fff' d='M0 0h15v1H1v16H0z'/%3E%3Cpath fill='%23000' d='M15 0h1v18H0v-1h15zM4 7h7v1H4zM5 8h5v1H5zM6 9h3v1H6zM7 10h1v1H7z'/%3E%3Cpath fill='%23808080' d='M14 1h1v16H1v-1h13z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 2px center; background-size: 16px calc(100% - 4px);
+}
+:where(:root[data-theme="retro"]) select option { background: #fff; color: #000; }
+:where(:root[data-theme="retro"]) input[type=checkbox] {
+    -webkit-appearance: none; appearance: none; width: 13px; height: 13px; margin: 2px; flex: none; background: #fff; box-shadow: var(--field);
+}
+:where(:root[data-theme="retro"]) input[type=checkbox]:checked {
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath d='M3.500 6.500l2 2 4-4.500' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+/* Schieberegler */
+:where(:root[data-theme="retro"]) .slider { height: 18px; }
+:where(:root[data-theme="retro"]) .slider::-webkit-slider-runnable-track { height: 4px; border: 0; border-radius: 0; background: #000; box-shadow: var(--in-thin); }
+:where(:root[data-theme="retro"]) .slider::-webkit-slider-thumb { width: 10px; height: 18px; margin-top: -7px; border: 0; border-radius: 0; background: var(--face); box-shadow: var(--out); }
+:where(:root[data-theme="retro"]) .slider::-moz-range-track { height: 4px; border-radius: 0; background: #000; }
+:where(:root[data-theme="retro"]) .slider::-moz-range-thumb { width: 10px; height: 18px; border: 0; border-radius: 0; background: var(--face); box-shadow: var(--out); }
+
+/* Pegel als Segmentanzeige */
+:where(:root[data-theme="retro"]) :is(.hmeter, .hmeter-fill, .tmeter, .vmeter) { border-radius: 0; }
+:where(:root[data-theme="retro"]) .hmeter-fill { background: repeating-linear-gradient(90deg, transparent 0 3px, #000 3px 4px), linear-gradient(90deg, #00d040 0 70%, #ffe000 85%, #ff2020 97%); }
+:where(:root[data-theme="retro"]) .vmeter > div { background: repeating-linear-gradient(0deg, transparent 0 3px, #000 3px 4px), linear-gradient(0deg, #00d040 0 70%, #ffe000 85%, #ff2020 97%); }
+:where(:root[data-theme="retro"]) .tmeter > div { background: #00d040; }
+:where(:root[data-theme="retro"]) .tmeter.hot > div { background: #ff2020; }
+
+/* Bildlaufleisten. Mit html statt :root oder :where(), sonst zeichnet Chrome die Pfeilknöpfe nicht */
+html[data-theme="retro"] ::-webkit-scrollbar { width: 16px; height: 16px; }
+html[data-theme="retro"] ::-webkit-scrollbar-track { background: var(--dither); }
+html[data-theme="retro"] ::-webkit-scrollbar-thumb { background: var(--face); border: 0; border-radius: 0; box-shadow: var(--out); }
+html[data-theme="retro"] ::-webkit-scrollbar-corner { background: var(--face); }
+html[data-theme="retro"] ::-webkit-scrollbar-button:single-button { display: block; width: 16px; height: 16px; background: var(--face) center / 8px 8px no-repeat; box-shadow: var(--out); }
+html[data-theme="retro"] ::-webkit-scrollbar-button:single-button:vertical:decrement { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M0 6h8L4 2z'/%3E%3C/svg%3E"); }
+html[data-theme="retro"] ::-webkit-scrollbar-button:single-button:vertical:increment { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M0 2h8L4 6z'/%3E%3C/svg%3E"); }
+html[data-theme="retro"] ::-webkit-scrollbar-button:single-button:horizontal:decrement { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M6 0v8L2 4z'/%3E%3C/svg%3E"); }
+html[data-theme="retro"] ::-webkit-scrollbar-button:single-button:horizontal:increment { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M2 0v8l4-4z'/%3E%3C/svg%3E"); }
+
+/* ---------- Titelleisten ---------- */
+:where(:root[data-theme="retro"]) .win-title {
+    display: flex; align-items: center; gap: 5px; height: 20px; margin: 2px 2px 0; padding: 0 2px 0 5px; flex: none;
+    background: var(--title); color: #fff; font-weight: 700; white-space: nowrap;
+}
+:where(:root[data-theme="retro"]) .win-title .cap { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+:where(:root[data-theme="retro"]) .win-title .gap { flex: 1; }
+:where(:root[data-theme="retro"]) .win-title .app { width: 16px; height: 16px; flex: none; }
+:where(:root[data-theme="retro"]) :is(.win-title button, .modal-x) {
+    width: 18px; height: 16px; padding: 0; flex: none; color: #000; display: flex; align-items: center; justify-content: center;
+}
+:where(:root[data-theme="retro"]) :is(.win-title button, .modal-x) svg { width: 10px; height: 10px; display: block; fill: none; stroke: currentColor; stroke-width: 1.6; pointer-events: none; }
+:where(:root[data-theme="retro"]) :is(.win-title button, .modal-x):focus-visible { outline-offset: -3px; }
+#winName { cursor: text; }
+
+/* ---------- Kopfbereich ---------- */
+:where(:root[data-theme="retro"]) #topbar { border-bottom: 0; }
+:where(:root[data-theme="retro"]) :is(#brand, #projectInfo) { display: none; }
+:where(:root[data-theme="retro"]) #menubar { height: 22px; padding: 0 3px; border-bottom: 0; }
+:where(:root[data-theme="retro"]) .menu-btn { background: none; border-radius: 0; box-shadow: none; padding: 3px 8px; }
+:where(:root[data-theme="retro"]) .menu-btn:hover { background: none; box-shadow: var(--out-thin); }
+:where(:root[data-theme="retro"]) .menu-btn.open { background: none; box-shadow: var(--in-thin); }
+:where(:root[data-theme="retro"]) #controlbar { padding: 5px 6px; box-shadow: inset 0 1px #808080, inset 0 2px #fff, inset 0 -1px #808080; }
+
+:where(:root[data-theme="retro"]) .btn-group > button { margin-left: 0; }
+:where(:root[data-theme="retro"]) :is(.btn-group > button:first-child, .btn-group > button:last-child, .transport .tbtn:first-child, .transport .tbtn:last-child) { border-radius: 0; }
+:where(:root[data-theme="retro"]) .cb-left .btn-group + .btn-group { padding-left: 8px; box-shadow: inset 1px 0 #808080, inset 2px 0 #fff; }
+:where(:root[data-theme="retro"]) .tool { padding: 0; color: #000; }
+:where(:root[data-theme="retro"]) .tool .ico { color: #000080; }
+:where(:root[data-theme="retro"]) .tool:disabled .ico { color: #808080; }
+:where(:root[data-theme="retro"]) :is(.tool.on, .tool.on:hover) { background: var(--dither); color: #000; box-shadow: var(--in); }
+:where(:root[data-theme="retro"]) :is(.tool, .tbtn):is(.on, :active) .ico { transform: translate(1px, 1px); }
+:where(:root[data-theme="retro"]) :is(#btnCycle, #btnPunch, #btnKeySnap).on { color: #000; }
+:where(:root[data-theme="retro"]) #btnCycle.on { background: var(--cycle); }
+:where(:root[data-theme="retro"]) #btnPunch.on { background: #ff9c9c; }
+:where(:root[data-theme="retro"]) #btnKeySnap.on { background: #90e090; }
+
+:where(:root[data-theme="retro"]) .tbtn { padding: 0; margin-left: 0; }
+:where(:root[data-theme="retro"]) #btnPlay { color: var(--play); }
+:where(:root[data-theme="retro"]) .tbtn.on { background: var(--dither); box-shadow: var(--in); }
+:where(:root[data-theme="retro"]) :is(.tbtn.rec.on, .tbtn.rec.armed) { background: var(--rec); color: #fff; }
+
+:where(:root[data-theme="retro"]) #lcd { border: 0; border-radius: 0; padding: 2px; box-shadow: var(--field); }
+:where(:root[data-theme="retro"]) .lcd-cell { border-left-color: #1c5a2c; }
+:where(:root[data-theme="retro"]) .lcd-cell small { font-weight: 400; font-size: 9px; letter-spacing: .3px; }
+:where(:root[data-theme="retro"]) #lcd :is(.lcd-input, .lcd-select) { box-shadow: none; padding: 0 1px; color: var(--lcd-text); }
+:where(:root[data-theme="retro"]) #lcd .lcd-pos-edit { background: #002a0c; color: var(--lcd-text); box-shadow: none; border: 1px solid var(--lcd-text); }
+:where(:root[data-theme="retro"]) #lcd :is(.lcd-input, .lcd-select):focus-visible { outline: 1px dotted var(--lcd-text); outline-offset: 0; }
+
+@media (max-width: 1100px) {
+    :where(:root[data-theme="retro"]) #controlbar { gap: 5px; }
+    :where(:root[data-theme="retro"]) .tbtn { width: 34px; }
+}
+
+/* ---------- Arrangement ---------- */
+:where(:root[data-theme="retro"]) :is(.corner, #arrCorner, #chordCorner, #ruler, #arrLane, #chordLane) { background: var(--face); border: 0; box-shadow: var(--out-thin); }
+:where(:root[data-theme="retro"]) :is(#arrCorner button, .corner button) { background: var(--face); box-shadow: var(--out-thin); color: #000; }
+:where(:root[data-theme="retro"]) :is(#arrCorner button, .corner button):active { box-shadow: var(--in-thin); }
+:where(:root[data-theme="retro"]) #ruler { background: #e8e8e8; }
+:where(:root[data-theme="retro"]) .marker { border-radius: 0; text-shadow: none; box-shadow: inset 1px 1px rgba(255, 255, 255, .55), inset -1px -1px rgba(0, 0, 0, .55); }
+:where(:root[data-theme="retro"]) .marker.sel { box-shadow: inset 0 0 0 2px #000; }
+:where(:root[data-theme="retro"]) .chord-pill { background: #ffffe1; border-radius: 0; box-shadow: inset 0 0 0 1px #808080; }
+:where(:root[data-theme="retro"]) #emptyHint { border: 0; background: var(--face); box-shadow: var(--out), var(--shadow); padding: 14px 16px; }
+
+:where(:root[data-theme="retro"]) .thead { border-right: 0; box-shadow: var(--out-thin); }
+:where(:root[data-theme="retro"]) .thead.sel { background: #dcdcdc; }
+:where(:root[data-theme="retro"]) .tname { padding: 0 3px; }
+:where(:root[data-theme="retro"]) .thead.sel .tname { background: var(--accent); color: #fff; }
+:where(:root[data-theme="retro"]) .tstripe { width: 6px; }
+:where(:root[data-theme="retro"]) .ttile { border-radius: 0; box-shadow: inset 1px 1px rgba(255, 255, 255, .7), inset -1px -1px rgba(0, 0, 0, .7); }
+:where(:root[data-theme="retro"]) .tmore { background: none; box-shadow: none; padding: 0; color: #000; }
+:where(:root[data-theme="retro"]) .tbtn-s { width: 20px; height: 18px; padding: 0; border-radius: 0; color: #000; }
+:where(:root[data-theme="retro"]) .tbtn-s.on { box-shadow: var(--in); }
+:where(:root[data-theme="retro"]) .tbtn-s.r { color: var(--rec); }
+:where(:root[data-theme="retro"]) .tbtn-s.m.on { background: var(--mute); color: #fff; }
+:where(:root[data-theme="retro"]) .tbtn-s.s.on { background: var(--solo); color: #000; }
+:where(:root[data-theme="retro"]) .tbtn-s.r.on { background: var(--rec); color: #fff; }
+:where(:root[data-theme="retro"]) .tbtn-s.i.on { background: #40d060; color: #000; }
+:where(:root[data-theme="retro"]) .tbtn-s.a.on { background: var(--auto); color: #fff; }
+:where(:root[data-theme="retro"]) .tvol { height: 14px; }
+:where(:root[data-theme="retro"]) .tvol::-webkit-slider-thumb { width: 9px; height: 14px; margin-top: -5px; }
+:where(:root[data-theme="retro"]) .tmeter { height: 4px; }
+:where(:root[data-theme="retro"]) .tauto { min-height: 15px; height: 15px; padding: 0 12px 0 3px; box-shadow: var(--in-thin); background-size: 11px 13px; background-position: right 1px center; }
+:where(:root[data-theme="retro"]) .tlane.sel { background: rgba(0, 0, 128, .06); }
+
+:where(:root[data-theme="retro"]) .region { border-radius: 0; box-shadow: inset 1px 1px rgba(255, 255, 255, .6), inset -1px -1px rgba(0, 0, 0, .6), 0 0 0 1px rgba(0, 0, 0, .45); }
+:where(:root[data-theme="retro"]) .region.sel { box-shadow: inset 0 0 0 1px #fff, 0 0 0 2px #000080; }
+:where(:root[data-theme="retro"]) .region .rhead { background: rgba(0, 0, 0, .45); text-shadow: none; }
+:where(:root[data-theme="retro"]) .region.sel .rhead { background: #000080; }
+:where(:root[data-theme="retro"]) :is(.region .rloop, .region .rtake, .takes-panel, .take-name) { border-radius: 0; }
+:where(:root[data-theme="retro"]) .take-row { background: #20262e; }
+
+/* ---------- Bibliothek und unterer Bereich als Teilfenster ---------- */
+:where(:root[data-theme="retro"]) #library { border-left: 0; box-shadow: var(--out); padding: 1px; }
+:where(:root[data-theme="retro"]) #libHead { border-bottom: 0; padding: 7px 7px 5px; }
+:where(:root[data-theme="retro"]) #libList { background: #fff; box-shadow: var(--field); margin: 0 5px 5px; padding: 4px; border: 2px solid transparent; background-clip: border-box; }
+:where(:root[data-theme="retro"]) .libsec { text-transform: none; letter-spacing: 0; font-size: 11px; font-weight: 700; color: #000; padding: 8px 4px 2px; }
+:where(:root[data-theme="retro"]) .libitem { border-radius: 0; padding: 3px 5px 3px 12px; }
+:where(:root[data-theme="retro"]) .libitem:hover { background: #e4e8f4; }
+:where(:root[data-theme="retro"]) .libitem.empty:hover { background: none; }
+:where(:root[data-theme="retro"]) .libitem.on { background: var(--accent); color: #fff; outline: 1px dotted #ffff80; outline-offset: -1px; }
+:where(:root[data-theme="retro"]) .lib-tabs { background: none; border-radius: 0; padding: 0; gap: 0; box-shadow: inset 0 -1px #fff; }
+:where(:root[data-theme="retro"]) .lib-tabs button {
+    flex: none; min-width: 74px; padding: 4px 10px; color: #000; border-radius: 3px 3px 0 0; margin-top: 2px;
+    box-shadow: inset 1px 1px #fff, inset -1px 0 #000, inset -2px 0 #808080, inset 0 -1px #fff;
+}
+:where(:root[data-theme="retro"]) .lib-tabs button.on { background: var(--face); margin-top: 0; padding-bottom: 6px; font-weight: 700; box-shadow: inset 1px 1px #fff, inset -1px 0 #000, inset -2px 0 #808080; }
+
+:where(:root[data-theme="retro"]) #bottom { border-top: 0; box-shadow: var(--out); padding: 1px 2px 2px; }
+:where(:root[data-theme="retro"]) .pane-head { border-bottom: 0; padding: 5px 8px; }
+:where(:root[data-theme="retro"]) .pane-sep { width: 2px; background: linear-gradient(90deg, #808080 50%, #fff 50%); }
+:where(:root[data-theme="retro"]) :is(.roll-scroll, .audio-ed canvas) { border: 2px solid; border-color: #808080 #fff #fff #808080; border-radius: 0; }
+:where(:root[data-theme="retro"]) .roll-hint { border-top: 0; color: #000; }
+:where(:root[data-theme="retro"]) .take-list button.on { background: var(--dither); color: #000; box-shadow: var(--in); font-weight: 700; }
+
+:where(:root[data-theme="retro"]) .knob .k-track { stroke: #808080; stroke-linecap: butt; }
+:where(:root[data-theme="retro"]) .knob .k-val { stroke-linecap: butt; }
+:where(:root[data-theme="retro"]) .knob .k-body { fill: #dcdcdc; stroke: #404040; stroke-width: 1.5; }
+:where(:root[data-theme="retro"]) .knob .k-value { font-family: var(--font); }
+:where(:root[data-theme="retro"]) .smart-main { border-right: 0; box-shadow: inset -1px 0 #fff, inset -2px 0 #808080; }
+:where(:root[data-theme="retro"]) .fx-title { text-transform: none; letter-spacing: 0; color: #000; }
+:where(:root[data-theme="retro"]) .fx-card { border: 0; border-radius: 0; box-shadow: var(--out-thin); }
+:where(:root[data-theme="retro"]) .fx-card.off { opacity: 1; }
+:where(:root[data-theme="retro"]) .fx-card.off .fx-card-head { font-weight: 400; }
+:where(:root[data-theme="retro"]) .fx-card:not(.off) .fx-card-head { background: var(--accent); color: #fff; padding: 0 5px; }
+:where(:root[data-theme="retro"]) .fx-card select { min-height: 20px; max-width: 90px; padding: 2px 18px 2px 4px; }
+:where(:root[data-theme="retro"]) .smart-viz { padding-left: 10px; }
+:where(:root[data-theme="retro"]) .smart-viz canvas { border: 2px solid; border-color: #808080 #fff #fff #808080; border-radius: 0; }
+
+:where(:root[data-theme="retro"]) .mixer { background: #808080; padding: 6px; gap: 3px; box-shadow: var(--field); }
+:where(:root[data-theme="retro"]) .mx-strip { min-width: 0; border: 0; border-radius: 0; box-shadow: var(--out); padding: 7px 6px; }
+:where(:root[data-theme="retro"]) .mx-strip.sel .mx-name { background: var(--accent); color: #fff; }
+:where(:root[data-theme="retro"]) .mx-tile { border-radius: 0; height: 5px; }
+:where(:root[data-theme="retro"]) .mx-db { background: #000; color: var(--lcd-text); padding: 1px 5px; min-width: 46px; text-align: center; box-shadow: var(--in-thin); }
+:where(:root[data-theme="retro"]) .mixer .pane-empty { color: #fff; }
+:where(:root[data-theme="retro"]) .mx-fader input[type=range] { -webkit-appearance: none; appearance: none; background: linear-gradient(90deg, transparent 9px, #404040 9px 11px, #fff 11px 12px, transparent 12px); }
+:where(:root[data-theme="retro"]) .mx-fader input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 12px; background: linear-gradient(transparent 5px, #000 5px 7px, transparent 7px), var(--face); box-shadow: var(--out); }
+:where(:root[data-theme="retro"]) .mx-fader input[type=range]::-moz-range-thumb { width: 22px; height: 12px; border: 0; border-radius: 0; background: var(--face); box-shadow: var(--out); }
+
+/* ---------- Statusleiste ---------- */
+:where(:root[data-theme="retro"]) #statusbar { display: flex; gap: 2px; flex: none; height: 22px; padding: 2px; background: var(--face); }
+#statusbar > div { box-shadow: var(--in-thin); padding: 0 8px; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: none; }
+#statusbar > #stHint { flex: 1; min-width: 0; }
+#stSave.err { color: var(--rec); font-weight: 700; }
+@media (max-width: 700px) { #statusbar > #stTrack { display: none; } }
+
+/* ---------- Menüs, Dialoge, Meldungen ---------- */
+:where(:root[data-theme="retro"]) .ctx-menu { border: 0; border-radius: 0; padding: 3px; box-shadow: var(--out), var(--shadow); animation: none; }
+:where(:root[data-theme="retro"]) .ctx-item { border-radius: 0; padding: 3px 14px 3px 8px; }
+:where(:root[data-theme="retro"]) .ctx-item.disabled { opacity: 1; color: #808080; text-shadow: 1px 1px #fff; }
+:where(:root[data-theme="retro"]) .ctx-item.danger:hover { background: var(--accent); }
+:where(:root[data-theme="retro"]) .ctx-item .sc { font-size: 12px; }
+:where(:root[data-theme="retro"]) .ctx-sep { height: 2px; margin: 3px 1px; background: linear-gradient(#808080 50%, #fff 50%); }
+:where(:root[data-theme="retro"]) .ctx-color { border-radius: 0; box-shadow: var(--in-thin); }
+
+:where(:root[data-theme="retro"]) .modal-back { background: rgba(0, 0, 0, .25); animation: none; }
+:where(:root[data-theme="retro"]) .modal { border: 0; border-radius: 0; padding: 3px 14px 14px; box-shadow: var(--out), 3px 3px 6px rgba(0, 0, 0, .5); position: relative; }
+:where(:root[data-theme="retro"]) .modal h2 {
+    margin: 0 -11px 4px; padding: 0 26px 0 6px; font-size: 12px; font-weight: 700; line-height: 20px; flex: none;
+    background: var(--title); color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+:where(:root[data-theme="retro"]) .modal-x { position: absolute; top: 5px; right: 5px; }
+:where(:root[data-theme="retro"]) .modal-btns button { min-width: 76px; }
+:where(:root[data-theme="retro"]) :is(.modal-note, .modal p) { color: #000; }
+:where(:root[data-theme="retro"]) .list-table { border: 2px solid; border-color: #808080 #fff #fff #808080; border-radius: 0; background: #fff; }
+:where(:root[data-theme="retro"]) .list-row { border-top-color: #dcdcdc; }
+:where(:root[data-theme="retro"]) .list-row:hover { background: #e4e8f4; }
+:where(:root[data-theme="retro"]) .list-row.current { background: #cdd6ee; }
+
+:where(:root[data-theme="retro"]) #tooltip { background: #ffffe1; color: #000; border: 1px solid #000; border-radius: 0; box-shadow: 1px 1px 2px rgba(0, 0, 0, .4); font-size: 12px; }
+:where(:root[data-theme="retro"]) #toasts { bottom: 32px; }
+:where(:root[data-theme="retro"]) .toast { border: 0; border-radius: 0; background: var(--face); box-shadow: var(--out), var(--shadow); animation: none; padding: 9px 14px; }
+:where(:root[data-theme="retro"]) .toast.ok { box-shadow: var(--out), inset 6px 0 var(--play), var(--shadow); padding-left: 18px; }
+:where(:root[data-theme="retro"]) .toast.error { background: var(--face); color: var(--rec); font-weight: 700; box-shadow: var(--out), inset 6px 0 var(--rec), var(--shadow); padding-left: 18px; }
+:where(:root[data-theme="retro"]) .sync-bar { height: 16px; border-radius: 0; background: #fff; box-shadow: var(--in-thin); padding: 2px; }
+:where(:root[data-theme="retro"]) .sync-bar > div { background: repeating-linear-gradient(90deg, #000080 0 8px, #fff 8px 10px); }
+
+/* ---------- Handy-Ansicht ---------- */
+:where(html.phone) #statusbar { display: none !important; }
+html.phone:where([data-theme="retro"]) #phone { background: linear-gradient(#000080, #000080) 0 0 / 100% env(safe-area-inset-top) no-repeat var(--face); }
+:where(:root[data-theme="retro"]) .p-head { background: var(--title); color: #fff; }
+:where(:root[data-theme="retro"]) .p-saved { color: #dfe6ff; }
+:where(:root[data-theme="retro"]) :is(.p-icon, .p-name, .p-tinfo, .p-side) { background: none; box-shadow: none; }
+:where(:root[data-theme="retro"]) :is(.p-icon, .p-name, .p-tinfo, .p-side):is(:hover, :active) { background: none; box-shadow: none; }
+:where(:root[data-theme="retro"]) :is(.p-send, .p-step, .p-tog, .p-mini, .p-tile, .p-lane, .p-pad, .p-oct button, .p-big, .p-sound, .p-white, .p-black) { border-radius: 0; }
+:where(:root[data-theme="retro"]) .p-tile { box-shadow: inset 1px 1px rgba(255, 255, 255, .7), inset -1px -1px rgba(0, 0, 0, .7); }
+:where(:root[data-theme="retro"]) .p-pos { background: #000; box-shadow: var(--field); padding: 6px 0; margin-top: 8px; }
+:where(:root[data-theme="retro"]) .p-bpm { border-radius: 0; background: #fff; box-shadow: var(--field); padding: 0; }
+:where(:root[data-theme="retro"]) .p-track { border: 0; box-shadow: var(--out); padding: 10px; }
+:where(:root[data-theme="retro"]) .p-track.sel .p-tinfo b { background: var(--accent); color: #fff; padding: 0 4px; }
+:where(:root[data-theme="retro"]) .p-lane { box-shadow: 0 0 0 1px #808080; }
+:where(:root[data-theme="retro"]) .p-list { background: #808080; padding-top: 8px; }
+:where(:root[data-theme="retro"]) .p-empty { background: var(--face); box-shadow: var(--out); }
+:where(:root[data-theme="retro"]) .p-white { background: #fff; box-shadow: none; }
+:where(:root[data-theme="retro"]) .p-black { background: #000; box-shadow: none; }
+:where(:root[data-theme="retro"]) :is(.p-white, .p-black).down { background: var(--accent); }
+:where(:root[data-theme="retro"]) :is(.p-tog, .p-mini, .p-big, .p-pad):is(.on, .down) { box-shadow: var(--in); }
+:where(:root[data-theme="retro"]) .p-foot { border-top: 0; box-shadow: var(--out-thin); }

@@ -40,6 +40,9 @@
     --meter-track: #15161a;
     --roll-shade: rgba(0, 0, 0, .18);
     --roll-outside: rgba(0, 0, 0, .26);
+    --note-sel: #fff;
+    --note-radius: 2.5;
+    --spectrum: var(--accent);
 
     --radius: 6px;
     --radius-lg: 10px;

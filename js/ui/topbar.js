@@ -128,16 +128,21 @@
 
     // Motive
     const THEME_KEY = 'webdaw_theme';
-    function setTheme(v) {
-        if (v === 'dark' || v === 'light') document.documentElement.dataset.theme = v;
+    const THEMES = ['retro', 'dark', 'light']; // alles andere folgt dem System
+    function applyTheme(v) {
+        if (THEMES.includes(v)) document.documentElement.dataset.theme = v;
         else delete document.documentElement.dataset.theme;
+        document.querySelector('meta[name=theme-color]').content = v === 'retro' ? '#000080' : '#1b1c1f';
+    }
+    function setTheme(v) {
+        applyTheme(v);
         try { localStorage.setItem(THEME_KEY, v); } catch { /* nur Komfort */ }
         WD.timeline.drawNow();
         WD.bus.emit('regions');
         if (WD.view.bottom) WD.bottom.render();
     }
-    const getTheme = () => { try { return localStorage.getItem(THEME_KEY) || 'system'; } catch { return 'system'; } };
-    if (getTheme() !== 'system') document.documentElement.dataset.theme = getTheme();
+    const getTheme = () => { try { return localStorage.getItem(THEME_KEY) || 'retro'; } catch { return 'retro'; } };
+    applyTheme(getTheme());
 
     WD.topbar = {
         refreshProject, refreshToggles, setTheme, getTheme,

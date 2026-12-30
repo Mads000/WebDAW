@@ -9,6 +9,7 @@
 
     function buttons() {
         const v = WD.view.bottom;
+        $('bottomTitle').textContent = { smart: 'Smart Controls', editor: 'Editor', mixer: 'Mixer' }[v] || '';
         [['btnSmart', 'smart'], ['btnEditor', 'editor'], ['btnMixer', 'mixer']].forEach(([id, tab]) => {
             const b = $(id);
             if (b) { b.classList.toggle('on', v === tab); b.setAttribute('aria-pressed', v === tab ? 'true' : 'false'); }
@@ -17,7 +18,7 @@
 
     // Unten nie so hoch, dass die Spuren keinen Platz mehr haben
     function fitHeight() {
-        const free = innerHeight - $('topbar').getBoundingClientRect().height;
+        const free = innerHeight - $('topbar').getBoundingClientRect().height - $('statusbar').offsetHeight;
         panel.style.height = Math.min(heightKey() === 'editorH' ? WD.view.editorH : WD.view.bottomH, Math.max(120, free * 0.58)) + 'px';
     }
     // Der Editor merkt sich eine eigene, größere Höhe
