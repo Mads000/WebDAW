@@ -87,7 +87,7 @@ Zweizeilige Kopfleiste statt 25 gleichwertiger Knöpfe, Transport und LCD in der
 - **Klänge der Synth-Instrumente:** bewusst einfache Synthese, gut für Skizzen und als Guide, kein Ersatz für echte Instrumente.
 
 **Fehlt:**
-- MIDI-Keyboards (Web MIDI), MIDI-Dateien
+- MIDI-Dateien, Pitch-Bend, MIDI-Ausgang (Keyboards gehen, siehe README)
 - Tempo- oder Taktartwechsel im Song
 - Audio-Quantisierung, Time-Stretching ohne Tonhöhenänderung
 - Tonhöhenkorrektur für Gesang

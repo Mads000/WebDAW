@@ -52,6 +52,9 @@ Audio-Aufnahmen und MIDI-/Drum-Regionen lassen sich loopen: Loop-Griff oben rech
 ### Überarbeitung nach Testbericht ✅
 Letztes Projekt öffnet automatisch, Klick neben Dialoge schließt nichts mehr. Takes aufklappbar mit Comping, gesampelter Flügel, E-Bass und Drumkit (docs/SAMPLES.md). Export einzelner Spuren, Stem-Auswahl als ZIP, MP3. Einfügen überlagert nichts mehr. Raumgröße beim Hall, Notenlänge beim Echo, Automation für Panorama, Hall und Filter, MIDI-Keyboard. Piano Roll mit allen Notennamen und höher, Bibliothek nach Spurtyp gefiltert, „Erste Schritte“, deutsche Klangnamen, beschriftete Werkzeugleiste.
 
+### MIDI-Geräte ✅
+Fenster „MIDI-Geräte“ mit Geräteliste, Signalanzeige, Tonlage, Anschlagkurve und Aufnahme-Raster; Regler und Tasten zuweisbar. Töne bleiben beim Abstecken oder Umschalten nicht mehr hängen. Geprüft mit nachgebildeten Geräten (`tests/midi.mjs`), noch nicht mit einem echten Keyboard.
+
 ## Offene Fehler
 
 - **„Demos lassen sich nicht laden“ (gemeldet am 08.11.2026):** In Chrome und Opera GX (frisches Profil) per Maus und Touch nicht nachstellbar; Menü Song → Demo lädt, auch mit Speichern-Rückfrage. Rückmeldung zu Ort (online, App, `.bat`) und Verhalten steht aus.
